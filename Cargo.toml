@@ -1,0 +1,12 @@
+[package]
+name = "phrasekey"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+scrypt = { version = "0.11", default-features = false }
+ssh-key = { version = "0.6", features = ["ed25519"] }
+
+[profile.release]
+lto = true
+strip = true
