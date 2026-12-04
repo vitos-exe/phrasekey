@@ -12,6 +12,7 @@ jobs:
       matrix:
         include:
           - { os: macos-latest, target: aarch64-apple-darwin }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-gnu }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -19,14 +20,13 @@ jobs:
           set -euo pipefail
           cargo build --release --locked
           target="${{ matrix.target }}"
-          name="phrasekey-${GITHUB_REF_NAME}-${target}"
           binary=target/release/phrasekey
           test -x "$binary"
-          tar -czf "${name}.tar.gz" -C "$(dirname "$binary")" phrasekey
+          cp "$binary" "phrasekey-${GITHUB_REF_NAME}-${target}"
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.target }}
-          path: phrasekey-*.tar.gz
+          path: phrasekey-*
 
   release:
     needs: build
