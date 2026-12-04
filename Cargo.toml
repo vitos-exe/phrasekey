@@ -1,9 +1,10 @@
 [package]
 name = "phrasekey"
-version = "1.0.0"
+version = "1.1.0"
 edition = "2021"
 
 [dependencies]
+clap = { version = "4.6", features = ["derive"] }
 scrypt = { version = "0.11", default-features = false }
 ssh-key = { version = "0.6", features = ["ed25519"] }
 
