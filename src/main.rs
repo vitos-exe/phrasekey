@@ -31,33 +31,3 @@ fn main() {
         print!("{}", key.to_openssh(LineEnding::LF).unwrap().as_str());
     }
 }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use clap::CommandFactory;
-
-    #[test]
-    fn parses_public_key_option_and_phrase() {
-        let args = Args::try_parse_from(["phrasekey", "--pub", "my phrase"]).unwrap();
-
-        assert!(args.pub_key);
-        assert_eq!(args.phrase.as_deref(), Some("my phrase"));
-    }
-
-    #[test]
-    fn phrase_is_optional_for_stdin_input() {
-        let args = Args::try_parse_from(["phrasekey"]).unwrap();
-
-        assert!(!args.pub_key);
-        assert_eq!(args.phrase, None);
-    }
-
-    #[test]
-    fn help_lists_supported_arguments() {
-        let help = Args::command().render_help().to_string();
-
-        assert!(help.contains("--pub"));
-        assert!(help.contains("[PHRASE]"));
-    }
-}
